@@ -1257,3 +1257,65 @@ body:has(.sticky-buy) .site-footer {
 .top-bar a {
   display: inline;
 }
+
+/* Semantic Breadcrumb Trail & Pinterest Save CTA (V4.1 SEO & Save-Rate Engine) */
+.breadcrumb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 1.15rem;
+}
+.breadcrumb-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.breadcrumb-nav a:hover {
+  color: var(--rose);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.breadcrumb-nav span[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.btn-pin-save {
+  background: #FFF6F7;
+  color: #9E1F32;
+  border: 1px solid #F1CBD1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.68rem 1.05rem;
+}
+.btn-pin-save:hover {
+  background: #FDE9EC;
+  border-color: #E29CA8;
+  color: #7E1324;
+}
+.guide-save,
+.guide-pin-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #9E1F32;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.26rem 0.6rem;
+  border-radius: 999px;
+  background: #FFF6F7;
+  border: 1px solid #F1CBD1;
+}
+.guide-save:hover,
+.guide-pin-save:hover {
+  background: #FDE9EC;
+  border-color: #E29CA8;
+}
+.guide-chip-pin {
+  background: #FFF6F7;
+  border-color: #F1CBD1;
+  color: #9E1F32;
+}
