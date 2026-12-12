@@ -19,10 +19,10 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="top-bar">
-    Verified Amazon Home &amp; Kitchen Links + 30% Off Temu (US &amp; DE) Code <strong>ald543171</strong>
+  <div class="top-bar christmas-bar">
+    🎄 Christmas Deals Live: Holiday Must-Haves Under $20 + 30% Off Temu (US &amp; DE) Code <strong>ald543171</strong>
     <button class="copy-code-btn" type="button" data-copy-code="ald543171">Copy Code</button>
-    <a href="https://temu.to/k/e0ww43lc26p" rel="nofollow sponsored noopener" target="_blank">Claim 30% Bundle &rarr;</a>
+    <a href="https://temu.to/k/e0ww43lc26p" rel="nofollow sponsored noopener" target="_blank">Claim 30% Holiday Bundle &rarr;</a>
   </div>
   <header class="site-header">
     <div class="header-inner">
@@ -37,6 +37,7 @@
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="index.html" class="active">Home</a>
+        <a href="christmas-deals.html" class="nav-christmas">🎄 Christmas Deals</a>
         <a href="pins.html">All Pins</a>
         <a href="cozy-decor.html">Cozy Living</a>
         <a href="kitchen.html">Kitchen</a>
@@ -48,18 +49,18 @@
     </div>
   </header>
   <main>
-    <section class="hero">
+    <section class="hero christmas-hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">As Seen On Pinterest &middot; @mycozydecorfinds</div>
-          <h1>Warm Home Decor &amp; Kitchen <span class="italic-accent">Finds.</span></h1>
+          <div class="eyebrow">🎄 Christmas Edition &middot; As Seen On Pinterest @mycozydecorfinds</div>
+          <h1>Cozy Christmas &amp; Home <span class="italic-accent">Finds.</span></h1>
           <p>
-            Saw a Pin you loved? Tap it below for the <strong>exact verified Amazon link</strong> + 30%-off Temu bundle deals — curated daily for cozy living rooms, kitchens &amp; coffee bars.
+            Saw a Pin you loved? Tap it below for the <strong>exact verified Amazon link</strong> + 30%-off Temu holiday bundle deals — curated daily for cozy US &amp; German homes.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#catalog">Shop All 36 Finds &darr;</a>
-            <a class="btn btn-accent" href="./coffee-bar.html">Coffee Bar</a>
-            <a class="btn btn-outline" href="./kitchen.html">Kitchen Finds</a>
+            <a class="btn btn-primary" href="./christmas-deals.html">🎄 Christmas Deals Under $20</a>
+            <a class="btn btn-accent" href="#catalog">All 36 Finds &darr;</a>
+            <a class="btn btn-outline" href="./guides/under-15-impulse-finds.html">Under $15 Guide</a>
           </div>
           <div class="first-timer-strip" aria-label="How it works">
             <span class="step-pill"><span class="step-num">1</span> Spot Pin</span>
@@ -71,6 +72,26 @@
           <a class="deck-card deck-left" href="./products/matte-white-ribbed-ceramic-holiday-vase.html" aria-label="Ribbed Ceramic Vase ($11.99)"><img src="./pins/fluted-ceramic-holiday-vase_v3_4k.jpg" alt="Matte warm-white ribbed ceramic vase styled with fresh winter evergreen pine stems on an oak console table with warm Christmas lights" /><span class="deck-pill">$11.99 &middot; RIKBVOM</span></a>
           <a class="deck-card deck-center" href="./products/2-in-1-glass-olive-oil-sprayer-dispenser.html" aria-label="2-in-1 Glass Oil Dispenser ($15.99)"><img src="./pins/olive-oil-pour-dispenser_v3_4k.jpg" alt="TrendPlain 16oz 2-in-1 glass olive oil dispenser and mister bottle on a warm travertine kitchen counter" /><span class="deck-pill">$15.99 &middot; TrendPlain</span></a>
           <a class="deck-card deck-right" href="./products/ribbed-glass-coffee-cups-bamboo-lids.html" aria-label="Bamboo Lid Glass Set ($19.99)"><img src="./pins/coffee-bamboo-glass-set_v3_4k.jpg" alt="Warm sunlit kitchen counter showing 16oz iced coffee glass cups with natural bamboo lids and glass straws" /><span class="deck-pill">$19.99 &middot; Netany</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="catalog-section" style="padding:12px 0 18px;">
+      <div class="container">
+        <div class="xmas-banner">
+          <div>
+            <div class="xmas-pill">🎄 Limited-Time Christmas Deals &middot; US &amp; Germany Favorites</div>
+            <h2>Cozy Christmas Home Must-Haves Under $20</h2>
+            <p>Decorate your mantle, holiday dining table &amp; cocoa bar for less — verified low-price Amazon finds + 30% off Temu holiday code <strong>ald543171</strong>.</p>
+            <div class="cta-row" style="margin:16px 0 0;">
+              <a class="btn btn-christmas" href="./christmas-deals.html">🎄 Shop All Christmas Deals &rarr;</a>
+              <a class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#FFF;border-color:rgba(255,255,255,0.35);" href="https://temu.to/k/e0ww43lc26p" rel="nofollow sponsored noopener" target="_blank">30% Off Temu (US &amp; DE)</a>
+            </div>
+          </div>
+          <div class="xmas-countdown-box">
+            <div id="xmas-days" class="xmas-countdown-num">13</div>
+            <div class="xmas-countdown-label">Days Until Christmas</div>
+            <div style="font-size:0.74rem;color:#F2C98A;margin-top:6px;">Fast Prime Holiday Delivery</div>
+          </div>
         </div>
       </div>
     </section>
@@ -213,6 +234,14 @@
   </footer>
   <script>
     (function () {
+      const daysEl = document.getElementById('xmas-days');
+      if (daysEl) {
+        const now = new Date();
+        let xmas = new Date(now.getFullYear(), 11, 25);
+        if (now > xmas) xmas = new Date(now.getFullYear() + 1, 11, 25);
+        const diff = Math.max(0, Math.ceil((xmas - now) / (1000 * 60 * 60 * 24)));
+        daysEl.textContent = String(diff);
+      }
       document.querySelectorAll('[data-copy-code]').forEach(btn => {
         btn.addEventListener('click', () => {
           const code = btn.getAttribute('data-copy-code');

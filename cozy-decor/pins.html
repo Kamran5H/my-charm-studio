@@ -19,10 +19,10 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="top-bar">
-    Verified Amazon Home &amp; Kitchen Links + 30% Off Temu (US &amp; DE) Code <strong>ald543171</strong>
+  <div class="top-bar christmas-bar">
+    🎄 Christmas Deals Live: Holiday Must-Haves Under $20 + 30% Off Temu (US &amp; DE) Code <strong>ald543171</strong>
     <button class="copy-code-btn" type="button" data-copy-code="ald543171">Copy Code</button>
-    <a href="https://temu.to/k/e0ww43lc26p" rel="nofollow sponsored noopener" target="_blank">Claim 30% Bundle &rarr;</a>
+    <a href="https://temu.to/k/e0ww43lc26p" rel="nofollow sponsored noopener" target="_blank">Claim 30% Holiday Bundle &rarr;</a>
   </div>
   <header class="site-header">
     <div class="header-inner">
@@ -37,6 +37,7 @@
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
+        <a href="christmas-deals.html" class="nav-christmas">🎄 Christmas Deals</a>
         <a href="pins.html" class="active">All Pins</a>
         <a href="cozy-decor.html">Cozy Living</a>
         <a href="kitchen.html">Kitchen</a>
@@ -48,13 +49,14 @@
     </div>
   </header>
   <main>
-    <section class="hero" style="padding:36px 0 22px;">
+    <section class="hero christmas-hero" style="padding:36px 0 22px;">
       <div class="container">
         <div class="eyebrow">Cozy Decor Collection</div>
         <h1>All Pinterest Pins</h1>
         <p style="color:var(--ink-muted);max-width:640px;margin:0;">Every Pin from our Pinterest feed in one searchable gallery — zero endless searching.</p>
       </div>
     </section>
+
 
 
     <section class="catalog-section" style="padding-bottom:24px;">
@@ -164,6 +166,14 @@
   </footer>
   <script>
     (function () {
+      const daysEl = document.getElementById('xmas-days');
+      if (daysEl) {
+        const now = new Date();
+        let xmas = new Date(now.getFullYear(), 11, 25);
+        if (now > xmas) xmas = new Date(now.getFullYear() + 1, 11, 25);
+        const diff = Math.max(0, Math.ceil((xmas - now) / (1000 * 60 * 60 * 24)));
+        daysEl.textContent = String(diff);
+      }
       document.querySelectorAll('[data-copy-code]').forEach(btn => {
         btn.addEventListener('click', () => {
           const code = btn.getAttribute('data-copy-code');
